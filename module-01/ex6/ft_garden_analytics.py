@@ -1,5 +1,5 @@
 class Plant:
-    class Stats():
+    class Stats:
         def __init__(self) -> None:
             self._grow_count: int = 0
             self._age_count: int = 0
@@ -26,7 +26,7 @@ class Plant:
         self.set_height(height)
         self.set_age(days_old)
         self.growth_rate = growth_rate
-        self._stats = Plant.Stats()
+        self._stats = self.Stats()
 
     def get_height(self) -> float:
         return self._height
@@ -67,9 +67,7 @@ class Plant:
 
     @staticmethod
     def is_older_than_year(days: int) -> bool:
-        if days > 365:
-            return True
-        return False
+        return days > 365
 
     @classmethod
     def anonymous_plant(cls) -> "Plant":
@@ -111,28 +109,26 @@ class Seed(Flower):
         print(f" Seeds: {self.seeds}")
 
 
-class TreeStats(Plant.Stats):
-    def __init__(self) -> None:
-        super().__init__()
-        self._count_produce_shade = 0
-
-    def add_produce_shade(self) -> None:
-        self._count_produce_shade += 1
-
-    def display(self) -> None:
-        super().display()
-        print(f" {self._count_produce_shade} shade")
-
-
 class Tree(Plant):
-    _stats: TreeStats
+    class Stats(Plant.Stats):
+        def __init__(self) -> None:
+            super().__init__()
+            self._count_produce_shade = 0
+
+        def add_produce_shade(self) -> None:
+            self._count_produce_shade += 1
+
+        def display(self) -> None:
+            super().display()
+            print(f" {self._count_produce_shade} shade")
+
+    _stats: "Tree.Stats"
 
     def __init__(self, name: str, height: float,
                  days_old: int, trunk_diameter: float,
                  growth_rate: float = 0.8) -> None:
         super().__init__(name, height, days_old, growth_rate)
         self.trunk_diameter = round(trunk_diameter, 1)
-        self._stats = TreeStats()
 
     def produce_shade(self) -> None:
         self._stats.add_produce_shade()
@@ -179,7 +175,7 @@ if __name__ == "__main__":
         print(f"Is {days} days more than a year? -> "
               f"{Plant.is_older_than_year(days)}")
 
-    print("=== Flower")
+    print("\n=== Flower")
     rose = Flower("Rose", 15.0, 10, "red")
     rose.show()
     display_plant_stats(rose)
@@ -189,7 +185,7 @@ if __name__ == "__main__":
     rose.show()
     display_plant_stats(rose)
 
-    print("=== Tree")
+    print("\n=== Tree")
     oak = Tree("Oak", 200.0, 365, 5.0)
     oak.show()
     display_plant_stats(oak)
@@ -197,7 +193,7 @@ if __name__ == "__main__":
     oak.produce_shade()
     display_plant_stats(oak)
 
-    print("=== Seed")
+    print("\n=== Seed")
     sunflower = Seed("Sunflower", 80.0, 45, "yellow")
     sunflower.show()
     print("[make sunflower grow, age and bloom]")
@@ -207,7 +203,7 @@ if __name__ == "__main__":
     sunflower.show()
     display_plant_stats(sunflower)
 
-    print("=== Anonymous")
+    print("\n=== Anonymous")
     anonymous = Plant.anonymous_plant()
     anonymous.show()
     display_plant_stats(anonymous)
