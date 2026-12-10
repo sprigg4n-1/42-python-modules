@@ -1,7 +1,7 @@
 import math
 
 
-def parse_coors(user_input: str) -> tuple[float, float, float] | None:
+def parse_coords(user_input: str) -> tuple[float, float, float] | None:
     parts = user_input.split(",")
 
     try:
@@ -25,7 +25,7 @@ def get_player_pos() -> tuple[float, float, float]:
     while True:
         user_input = input(
             "Enter new coordinates as floats in format 'x,y,z': ")
-        coords = parse_coors(user_input)
+        coords = parse_coords(user_input)
         if coords is not None:
             return coords
 
